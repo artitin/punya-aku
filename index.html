@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun Sayang</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@1&family=Poppins:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="heart-icon">❤️</div>
+        <h1 class="title">Happy Birthday,!</h1>
+
+        <div class="image-placeholder">
+          <img src="img/aku.jpeg" alt="Foto Kenangan" />
+        </div>
+
+        <p class="message">
+          "Di hari yang spesial ini, aku cuma mau bilang terima kasih sudah jadi
+          bagian terindah dalam hidupku. Semoga tahun ini membawa banyak
+          kebahagiaan seindah senyummu."
+        </p>
+
+        <button class="btn" onclick="tampilkanPesan()">
+          Klik Untuk Kejutan
+        </button>
+
+        <div id="extra-message" class="hidden">
+          <p>Aku sayang kamu selamanya! ✨</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-hearts" id="hearts-container"></div>
+
+    <script>
+      function tampilkanPesan() {
+        const extra = document.getElementById("extra-message");
+        extra.classList.toggle("hidden");
+        createHeart();
+      }
+
+      // Fungsi untuk membuat hujan hati saat tombol diklik
+      function createHeart() {
+        for (let i = 0; i < 15; i++) {
+          const heart = document.createElement("div");
+          heart.classList.add("heart-pop");
+          heart.innerText = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+          document.getElementById("hearts-container").appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 4000);
+        }
+      }
+    </script>
+  </body>
+</html>
